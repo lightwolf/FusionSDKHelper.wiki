@@ -18,13 +18,15 @@ class KShapeParameter: public Parameter
     FuDeclareClass(MW_Parameter, Parameter); // declare ClassID static member, etc.
 public:
     KShapeGroup *ShapeGroup;
-    KShapeParameter(const Registry *reg, const ScriptVal &table, const TagList &tags);
-    bool Save(ScriptVal &table, const TagList &tags);
+    KShapeParameter(const Registry *reg, const ScriptVal &table, const TagList &tags)
+    : Parameter(reg, table, tags)
+    {
+        // add your own code here
+    }
     KShapeParameter(KShapeParameter &param);
     KShapeParameter(KShapeGroup *shapegroup, bool copy = TRUE);
     virtual ~KShapeParameter();
     virtual Parameter *Copy();
-    virtual Parameter *InterpolateWith(double weight, Parameter *rightvalue, TagList *tags = NULL);
 };
 ```
 
