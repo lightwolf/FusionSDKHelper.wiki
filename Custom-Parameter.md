@@ -12,20 +12,20 @@ FuRegisterClass("MyDataType", CT_Parameter)
 If you need to store your custom data in a comp, you can optionally override `Save()` to store it in the `ScriptVal` table passed to you, and load it from the constructor.
 
 ```C++
-#define CLSID_DataType_KrokodoveShape "KomkomDoorn.KD_ShapeParameter"
-class KShapeParameter: public Parameter
+#define CLSID_DataType_MyType "company.MyType"
+class MyTypeParameter: public Parameter
 {
-    FuDeclareClass(MW_Parameter, Parameter); // declare ClassID static member, etc.
+    FuDeclareClass(MyTypeParameter, Parameter); // declare ClassID static member, etc.
 public:
-    KShapeGroup *ShapeGroup;
-    KShapeParameter(const Registry *reg, const ScriptVal &table, const TagList &tags)
+    void *Value; // whatever the parameter will store
+    MyTypeParameter(const Registry *reg, const ScriptVal &table, const TagList &tags)
     : Parameter(reg, table, tags)
     {
         // add your own code here
     }
-    KShapeParameter(KShapeParameter &param);
-    KShapeParameter(KShapeGroup *shapegroup, bool copy = TRUE);
-    virtual ~KShapeParameter();
+    MyTypeParameter(MyTypeParameter &param);
+    MyTypeParameter(void *value, bool copy = TRUE);
+    virtual ~MyTypeParameter();
     virtual Parameter *Copy();
 };
 ```
@@ -33,10 +33,10 @@ public:
 Then you need to register it
 
 ```C++
-FuRegisterClass(CLSID_DataType_KrokodoveShape, CT_Parameter)
+FuRegisterClass(CLSID_DataType_MyType, CT_Parameter)
    TAG_DONE);
 ```
 
 And now you can create tools with its primary/main input (and/or output) set to
 
-    LINKID_DataType, CLSID_DataType_KrokodoveShape
+    LINKID_DataType, CLSID_DataType_MyType
