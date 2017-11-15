@@ -1,13 +1,13 @@
 Have a look at Number.h in the SDK for a simple example. 
  
-You'll also want to use a unique ID string to identify the new parameter type, then use that with LINKID_DataType when calling AddInput() & AddOutput(). Inputs can only be connected to an Output of the same DataType, and you can pass your parameters over those connections like any other parameter.
+You'll also want to use a unique ID string to identify the new parameter type, then use that with `LINKID_DataType` when calling `AddInput()` & `AddOutput()`. Inputs can only be connected to an Output of the same DataType, and you can pass your parameters over those connections like any other parameter.
  
 Use the DataType ID in your Parameter's FuRegisterClass call:
  
     FuRegisterClass("MyDataType", CT_Parameter)
         TAG_DONE);
  
-If you need to store your custom data in a comp, you can optionally override Save() to store it in the ScriptVal table passed to you, and load it from the constructor.
+If you need to store your custom data in a comp, you can optionally override `Save()` to store it in the `ScriptVal` table passed to you, and load it from the constructor.
 
     #define CLSID_DataType_KrokodoveShape "KomkomDoorn.KD_ShapeParameter"
     class KShapeParameter: public Parameter
