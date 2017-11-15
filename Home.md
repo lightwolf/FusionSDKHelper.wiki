@@ -2,4 +2,4 @@ Welcome to the FusionSDKHelper wiki!
 
 Code Snippets
 
-How to create custom Parameters
+[How to create custom Parameters](Custom-Parameter)
