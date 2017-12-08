@@ -5,3 +5,5 @@ Welcome to the FusionSDKHelper wiki!
 [How to create custom Parameters](Custom-Parameter)
 
 [Expanding Path Maps](Expand-PathMap)
+
+[Changing Values]
