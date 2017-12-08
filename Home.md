@@ -6,4 +6,4 @@ Welcome to the FusionSDKHelper wiki!
 
 [Expanding Path Maps](Expand-PathMap)
 
-[Changing Values]
+[Changing Values](Changing-Values)
