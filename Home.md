@@ -9,3 +9,5 @@ Welcome to the FusionSDKHelper wiki!
 [Changing Values](Changing-Values)
 
 [Getting Values](Getting-Values)
+
+[Linking Inputs](Linking-Inputs)
